@@ -741,29 +741,52 @@ svg {
   flex: 0 0 auto;
 }
 
-.type-badge,
-.note-badge {
-  padding: 3px 8px;
+.type-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px 4px 8px;
   border: 1px solid var(--red-line);
-  border-radius: 999px;
+  border-radius: 7px;
   background: var(--red-soft);
   color: var(--red);
-  font-size: 9px;
+  font-size: 10px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   white-space: nowrap;
+  box-shadow: inset 0 -1px 0 rgba(168, 50, 45, 0.08);
+}
+
+.type-badge::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  flex: 0 0 8px;
+  border: 1.5px solid currentColor;
+  border-radius: 50%;
 }
 
 .type-badge.is-multi {
   border-color: var(--blue-line);
   background: var(--blue-soft);
   color: var(--blue);
+  box-shadow: inset 0 -1px 0 rgba(62, 100, 119, 0.1);
+}
+
+.type-badge.is-multi::before {
+  border-radius: 2px;
 }
 
 .note-badge {
-  border-color: var(--amber-line);
+  padding: 3px 8px;
+  border: 1px solid var(--amber-line);
+  border-radius: 999px;
   background: var(--amber-soft);
   color: var(--amber);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
 }
 
 .progress-track {
@@ -811,12 +834,103 @@ svg {
   letter-spacing: 0.012em;
 }
 
+.type-hint {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 15px;
+  padding: 8px 11px;
+  border: 1px solid var(--red-line);
+  border-radius: 9px;
+  background: linear-gradient(90deg, var(--red-soft), rgba(248, 234, 230, 0.45));
+  color: var(--red);
+  font-size: 11px;
+  line-height: 1.5;
+}
+
+.type-hint.is-multi {
+  border-color: var(--blue-line);
+  background: linear-gradient(90deg, var(--blue-soft), rgba(234, 242, 245, 0.45));
+  color: var(--blue);
+}
+
+.type-hint-icon {
+  position: relative;
+  width: 15px;
+  height: 15px;
+  flex: 0 0 15px;
+  border: 1.6px solid currentColor;
+  border-radius: 50%;
+}
+
+.type-hint-icon::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.type-hint.is-multi .type-hint-icon {
+  border-radius: 3px;
+}
+
+.type-hint.is-multi .type-hint-icon::after {
+  content: "✓";
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: transparent;
+  border-radius: 0;
+  font-size: 9px;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.type-hint-title {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.type-hint-text {
+  color: var(--ink-soft);
+  font-size: 10.5px;
+  letter-spacing: 0.01em;
+}
+
+.type-hint.is-multi .type-hint-text {
+  color: #3d5561;
+}
+
+.type-progress {
+  margin-left: auto;
+  padding: 2px 7px;
+  border: 1px solid var(--blue-line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  color: var(--blue);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.type-progress.has-selection {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
 .answer-reveal {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 18px;
+  margin-top: 12px;
   padding: 10px 14px;
   border: 1px solid var(--green-line);
   border-radius: 11px;
@@ -868,7 +982,11 @@ svg {
 .options {
   display: grid;
   gap: 9px;
-  margin-top: 22px;
+  margin-top: 14px;
+}
+
+.options[data-type="single"] .opt-key {
+  border-radius: 50%;
 }
 
 .option {
@@ -928,6 +1046,86 @@ svg {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.04em;
+}
+
+.opt-mark.opt-control {
+  position: relative;
+  width: 17px;
+  height: 17px;
+  flex: 0 0 17px;
+  margin-left: 8px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  background: #fffefa;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+
+.opt-mark.opt-control.is-checkbox {
+  border-radius: 4px;
+}
+
+.opt-mark.opt-control.is-radio::after {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border-radius: 50%;
+  background: var(--red);
+  opacity: 0;
+  transform: scale(0.5);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.option.is-selected .opt-mark.opt-control {
+  border-color: var(--red);
+}
+
+.option.is-selected .opt-mark.opt-control.is-radio::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.opt-mark.opt-control.is-checkbox::after {
+  content: "✓";
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 0.14s ease, transform 0.14s ease;
+}
+
+.options[data-type="multi"] .option:hover:not(.is-locked) {
+  border-color: var(--blue-line);
+}
+
+.options[data-type="multi"] .option.is-selected {
+  border-color: var(--blue);
+  background: var(--blue-soft);
+  box-shadow: inset 0 0 0 1px var(--blue);
+}
+
+.options[data-type="multi"] .option.is-selected .opt-key {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.options[data-type="multi"] .option.is-selected .opt-text {
+  color: var(--ink);
+}
+
+.options[data-type="multi"] .option.is-selected .opt-mark.opt-control {
+  border-color: var(--blue);
+}
+
+.options[data-type="multi"] .option.is-selected .opt-mark.opt-control.is-checkbox::after {
+  opacity: 1;
+  transform: scale(1);
 }
 
 .option.is-selected {

@@ -38,6 +38,10 @@
     progressFill: $("progressFill"),
     qIndex: $("qIndex"),
     stem: $("stem"),
+    typeHint: $("typeHint"),
+    typeHintTitle: $("typeHintTitle"),
+    typeHintText: $("typeHintText"),
+    typeProgress: $("typeProgress"),
     answerReveal: $("answerReveal"),
     options: $("options"),
     resultBanner: $("resultBanner"),
@@ -339,7 +343,7 @@
     });
     const type = document.createElement("span");
     type.className = "answer-type";
-    type.textContent = q.type === "multi" ? "多选题 · 请完整记忆" : "单选题";
+    type.textContent = q.type === "multi" ? "多选题 · 答案已全部标出" : "单选题 · 答案已标出";
     els.answerReveal.appendChild(label);
     els.answerReveal.appendChild(letters);
     els.answerReveal.appendChild(type);
@@ -355,6 +359,7 @@
 
   const renderOptions = (q) => {
     els.options.textContent = "";
+    els.options.dataset.type = q.type;
     const isMemorize = mode === "memorize";
     const rec = records[q.id];
     const locked = !isMemorize && Boolean(rec);
@@ -405,6 +410,8 @@
         el.setAttribute("aria-disabled", "true");
       } else {
         el.classList.toggle("is-selected", selected.includes(key));
+        markEl.classList.add("opt-control", q.type === "multi" ? "is-checkbox" : "is-radio");
+        markEl.setAttribute("aria-hidden", "true");
         el.addEventListener("click", () => selectOption(key));
       }
 
@@ -453,6 +460,7 @@
     els.questionNo.textContent = "暂无题目";
     els.typeBadge.hidden = true;
     els.noteBadge.hidden = true;
+    els.typeHint.hidden = true;
     els.qIndex.textContent = "00";
     els.stem.textContent = "当前范围还没有错题。";
     els.options.textContent = "";
@@ -489,12 +497,11 @@
 
     els.typeBadge.hidden = false;
     els.noteBadge.hidden = !q.note;
+    els.typeHint.hidden = false;
     els.sectionName.textContent = q.sectionName;
     els.questionNo.textContent = onlyWrong
       ? `错题重练 · 第 ${index + 1} / ${queue.length} 题`
       : `第 ${q.n} 题 / 共 ${sectionMap.get(q.section).questions.length} 题`;
-    els.typeBadge.textContent = q.type === "multi" ? "多选题" : "单选题";
-    els.typeBadge.classList.toggle("is-multi", q.type === "multi");
     els.qIndex.textContent = String(q.n).padStart(2, "0");
     els.stem.textContent = q.stem;
     els.progressFill.style.width = `${queue.length ? ((index + 1) / queue.length) * 100 : 0}%`;
@@ -510,6 +517,23 @@
       submitted = false;
       selected = [];
     }
+
+    const isMulti = q.type === "multi";
+    els.typeBadge.textContent = isMulti ? "多选题" : "单选题";
+    els.typeBadge.classList.toggle("is-multi", isMulti);
+    els.typeHint.classList.toggle("is-multi", isMulti);
+    els.typeHintTitle.textContent = isMulti ? "多选题" : "单选题";
+    if (mode === "memorize") {
+      els.typeHintText.textContent = isMulti ? "正确答案已全部标出" : "正确答案已标出";
+    } else if (submitted) {
+      els.typeHintText.textContent = isMulti ? "已按所选答案判定，少选、多选、错选均不得分" : "已按所选答案判定";
+    } else {
+      els.typeHintText.textContent = isMulti ? "请选出所有正确项，少选、多选、错选均不得分" : "请选择 1 个正确答案";
+    }
+    els.typeProgress.hidden = !(mode === "practice" && isMulti);
+    els.typeProgress.textContent = submitted ? `你选了 ${selected.length} 项` : `已选 ${selected.length} 项`;
+    els.typeProgress.classList.toggle("has-selection", selected.length > 0);
+    els.submitBtn.textContent = isMulti ? "提交多选答案" : "提交答案";
 
     renderOptions(q);
     els.answerReveal.hidden = mode !== "memorize";
@@ -572,6 +596,11 @@
       el.classList.toggle("is-selected", selected.includes(el.dataset.key));
       el.setAttribute("aria-pressed", String(selected.includes(el.dataset.key)));
     });
+    const qType = q.type;
+    if (qType === "multi") {
+      els.typeProgress.textContent = `已选 ${selected.length} 项`;
+      els.typeProgress.classList.toggle("has-selection", selected.length > 0);
+    }
     els.submitBtn.disabled = selected.length === 0;
   }
 
