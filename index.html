@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="2026年国内时政、国际时政刷题网站：96道单选、多选题，支持刷题模式与背题模式，附逐题解析。">
+  <meta name="theme-color" content="#a8322d">
+  <title>时政刷题 · 2026 国内国际时政题库</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="时政刷题首页">
+        <span class="brand-seal" aria-hidden="true">政</span>
+        <span class="brand-text">
+          <strong>时政刷题</strong>
+          <small>2026 · 国内国际时政题库</small>
+        </span>
+      </a>
+
+      <div class="topbar-actions">
+        <div class="mode-switch" role="tablist" aria-label="学习模式">
+          <button class="mode-btn is-active" type="button" role="tab" aria-selected="true" data-mode="practice">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4Z"/><path d="m13.5 6.5 4 4"/></svg>
+            刷题模式
+          </button>
+          <button class="mode-btn" type="button" role="tab" aria-selected="false" data-mode="memorize">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/></svg>
+            背题模式
+          </button>
+        </div>
+        <button class="icon-btn nav-toggle" id="navToggle" type="button" aria-label="打开题目导航" aria-expanded="false">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="shell">
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span>2026 · 时政备考 · 国内 70 题 / 国际 26 题</p>
+          <h1>把每一道题，<em>练成得分点。</em></h1>
+          <p class="hero-sub">刷题时写一题、判一题；背题时直接看答案，解析随点随看。</p>
+        </div>
+        <div class="hero-stats" aria-label="学习统计">
+          <div class="stat">
+            <span class="stat-num" id="statDone">0</span>
+            <span class="stat-label">已练题数</span>
+          </div>
+          <div class="stat">
+            <span class="stat-num" id="statRate">—</span>
+            <span class="stat-label">正确率</span>
+          </div>
+          <div class="stat stat-wrong">
+            <span class="stat-num" id="statWrong">0</span>
+            <span class="stat-label">错题数</span>
+          </div>
+        </div>
+      </section>
+
+      <div class="workspace">
+        <aside class="sidebar" id="sidebar" aria-label="练习设置与题目导航">
+          <section class="panel">
+            <div class="panel-head">
+              <h2>练习范围</h2>
+              <span class="panel-count" id="scopeCount">96 题</span>
+            </div>
+            <div class="scope-tabs" role="group" aria-label="选择章节">
+              <button type="button" class="scope-btn is-active" data-scope="all">全部</button>
+              <button type="button" class="scope-btn" data-scope="domestic">国内</button>
+              <button type="button" class="scope-btn" data-scope="international">国际</button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <span class="setting-title">题目顺序</span>
+                <span class="setting-desc" id="orderDesc">按题库顺序</span>
+              </div>
+              <button type="button" class="mini-switch" id="orderToggle" aria-pressed="false">
+                <span>随机</span>
+              </button>
+            </div>
+
+            <div class="setting-row">
+              <div>
+                <span class="setting-title">错题重练</span>
+                <span class="setting-desc" id="wrongDesc">只练做错的题</span>
+              </div>
+              <button type="button" class="mini-switch" id="wrongToggle" aria-pressed="false">
+                <span>开启</span>
+              </button>
+            </div>
+          </section>
+
+          <section class="panel nav-panel">
+            <div class="panel-head">
+              <h2>题目导航</h2>
+              <button type="button" class="close-nav" id="closeNav" aria-label="关闭导航">×</button>
+            </div>
+            <div class="legend" aria-hidden="true">
+              <span><i class="dot dot-done"></i>答对</span>
+              <span><i class="dot dot-wrong"></i>答错</span>
+              <span><i class="dot dot-current"></i>当前</span>
+            </div>
+            <div class="question-grid" id="questionGrid"></div>
+            <button type="button" class="reset-btn" id="resetBtn">重置全部进度</button>
+          </section>
+        </aside>
+
+        <section class="quiz-area">
+          <article class="quiz-card" id="quizCard">
+            <div class="card-top">
+              <div class="crumbs">
+                <span class="crumb-section" id="sectionName">国内时政</span>
+                <span class="crumb-dot"></span>
+                <span id="questionNo">第 1 题 / 共 70 题</span>
+              </div>
+              <div class="badges">
+                <span class="type-badge" id="typeBadge">单选题</span>
+                <span class="note-badge" id="noteBadge" hidden>原卷注</span>
+              </div>
+            </div>
+            <div class="progress-track" aria-hidden="true"><span id="progressFill"></span></div>
+
+            <div class="question-body">
+              <span class="q-index" id="qIndex" aria-hidden="true">01</span>
+              <h2 class="stem" id="stem"></h2>
+              <div class="answer-reveal" id="answerReveal" hidden></div>
+              <div class="options" id="options"></div>
+
+              <div class="result-banner" id="resultBanner" hidden aria-live="polite"></div>
+
+              <div class="explain-panel" id="explainPanel" hidden>
+                <div class="explain-head">
+                  <span class="explain-label">解析</span>
+                  <span class="explain-source">按原卷答案整理</span>
+                </div>
+                <p class="explain-text" id="explainText"></p>
+                <div class="note-box" id="noteBox" hidden>
+                  <strong>原卷注</strong>
+                  <span id="noteText"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="card-actions">
+              <div class="actions-left">
+                <button type="button" class="btn btn-ghost" id="prevBtn">上一题</button>
+                <button type="button" class="btn btn-ghost explain-toggle" id="explainToggle" hidden>查看解析</button>
+              </div>
+              <div class="actions-right">
+                <span class="key-hint" id="keyHint">A–D 选择 · Enter 提交</span>
+                <button type="button" class="btn btn-primary" id="submitBtn" disabled>提交答案</button>
+                <button type="button" class="btn btn-primary" id="nextBtn" hidden>下一题</button>
+              </div>
+            </div>
+          </article>
+
+          <div class="under-card">
+            <span id="modeHint">刷题模式：选择答案后提交，即时判分并显示解析。</span>
+            <span>共 96 题 · 答案与解析按原卷整理</span>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <span>时政刷题 · 2026</span>
+      <span class="footer-dot"></span>
+      <span>国内时政 70 题 · 国际时政 26 题</span>
+    </footer>
+  </div>
+
+  <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+
+  <div class="modal" id="resetModal" hidden role="dialog" aria-modal="true" aria-labelledby="resetTitle">
+    <div class="modal-card">
+      <h3 id="resetTitle">重置全部进度？</h3>
+      <p>已答记录、正确率和错题本都会被清空，此操作不可撤销。</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>取消</button>
+        <button type="button" class="btn btn-primary" id="confirmReset">确认重置</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal" id="doneModal" hidden role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="modal-card done-card">
+      <span class="done-seal" aria-hidden="true">毕</span>
+      <h3 id="doneTitle">本轮完成</h3>
+      <p id="doneText">这一轮已经练完了。</p>
+      <div class="done-stats">
+        <div><strong id="doneCorrect">0</strong><span>答对</span></div>
+        <div><strong id="doneWrong">0</strong><span>答错</span></div>
+        <div><strong id="doneRate">0%</strong><span>正确率</span></div>
+      </div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-modal>继续看看</button>
+        <button type="button" class="btn btn-primary" id="reviewWrongBtn">复习错题</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/data-domestic-1.js"></script>
+  <script src="assets/data-domestic-2.js"></script>
+  <script src="assets/data-international.js"></script>
+  <script src="assets/app.js"></script>
+</body>
+</html>
