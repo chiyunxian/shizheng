@@ -34,7 +34,6 @@
     sectionName: $("sectionName"),
     questionNo: $("questionNo"),
     typeBadge: $("typeBadge"),
-    noteBadge: $("noteBadge"),
     progressFill: $("progressFill"),
     qIndex: $("qIndex"),
     stem: $("stem"),
@@ -47,8 +46,6 @@
     resultBanner: $("resultBanner"),
     explainPanel: $("explainPanel"),
     explainText: $("explainText"),
-    noteBox: $("noteBox"),
-    noteText: $("noteText"),
     explainToggle: $("explainToggle"),
     submitBtn: $("submitBtn"),
     nextBtn: $("nextBtn"),
@@ -306,7 +303,6 @@
         btn.setAttribute("aria-label", `${section.name}第 ${q.n} 题`);
         const rec = records[q.id];
         if (rec) btn.classList.add(rec.correct ? "is-correct" : "is-wrong");
-        if (q.note) btn.classList.add("has-note");
         if (current() && current().id === q.id) btn.classList.add("is-current");
         btn.addEventListener("click", () => {
           jumpTo(q.id);
@@ -347,13 +343,6 @@
     els.answerReveal.appendChild(label);
     els.answerReveal.appendChild(letters);
     els.answerReveal.appendChild(type);
-
-    if (q.note) {
-      const note = document.createElement("span");
-      note.className = "answer-note";
-      note.textContent = "原卷注";
-      els.answerReveal.appendChild(note);
-    }
     els.answerReveal.hidden = false;
   };
 
@@ -446,12 +435,6 @@
 
   const renderExplain = (q, visible) => {
     els.explainText.textContent = q.explain;
-    if (q.note) {
-      els.noteText.textContent = q.note;
-      els.noteBox.hidden = false;
-    } else {
-      els.noteBox.hidden = true;
-    }
     els.explainPanel.hidden = !visible;
   };
 
@@ -459,7 +442,6 @@
     els.sectionName.textContent = "错题本";
     els.questionNo.textContent = "暂无题目";
     els.typeBadge.hidden = true;
-    els.noteBadge.hidden = true;
     els.typeHint.hidden = true;
     els.qIndex.textContent = "00";
     els.stem.textContent = "当前范围还没有错题。";
@@ -496,7 +478,6 @@
     }
 
     els.typeBadge.hidden = false;
-    els.noteBadge.hidden = !q.note;
     els.typeHint.hidden = false;
     els.sectionName.textContent = q.sectionName;
     els.questionNo.textContent = onlyWrong

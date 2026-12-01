@@ -611,21 +611,6 @@ svg {
   border-color: var(--red);
 }
 
-.q-cell.has-note::after {
-  content: "";
-  position: absolute;
-  top: 3px;
-  right: 3px;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: var(--amber);
-}
-
-.q-cell.is-current.has-note::after {
-  background: #ffe2a6;
-}
-
 .grid-empty {
   display: grid;
   place-items: center;
@@ -775,18 +760,6 @@ svg {
 
 .type-badge.is-multi::before {
   border-radius: 2px;
-}
-
-.note-badge {
-  padding: 3px 8px;
-  border: 1px solid var(--amber-line);
-  border-radius: 999px;
-  background: var(--amber-soft);
-  color: var(--amber);
-  font-size: 9px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  white-space: nowrap;
 }
 
 .progress-track {
@@ -966,17 +939,6 @@ svg {
 .answer-reveal .answer-type {
   color: var(--muted);
   font-size: 10px;
-}
-
-.answer-reveal .answer-note {
-  margin-left: auto;
-  padding: 2px 7px;
-  border: 1px solid var(--amber-line);
-  border-radius: 999px;
-  background: var(--amber-soft);
-  color: var(--amber);
-  font-size: 9px;
-  font-weight: 600;
 }
 
 .options {
@@ -1331,29 +1293,6 @@ svg {
   font-size: 13px;
   line-height: 1.95;
   text-align: justify;
-}
-
-.note-box {
-  display: flex;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 10px;
-  padding: 8px 10px;
-  border: 1px solid var(--amber-line);
-  border-radius: 8px;
-  background: var(--amber-soft);
-  color: #7a5217;
-  font-size: 10px;
-  line-height: 1.7;
-}
-
-.note-box strong {
-  flex: 0 0 auto;
-  padding: 0 5px;
-  border-radius: 4px;
-  background: rgba(156, 104, 24, 0.13);
-  font-size: 9px;
-  line-height: 1.7;
 }
 
 /* actions */
